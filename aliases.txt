@@ -1,0 +1,45 @@
+# Copy desired lines into ~/.bashrc or ~/.zshrc
+# Run source ~/.bashrc or source ~/.zshrc to update aliases
+
+# System updates
+alias update='sudo /usr/bin/apt update -y'
+alias upgrade='sudo /usr/bin/apt upgrade -y'
+
+# Netcat listeners
+alias 443='sudo /usr/bin/nc -lvnp 443'
+alias 4443='/usr/bin/nc -lvnp 4443'
+
+# Python server for file transfers
+alias webserver='sudo /usr/bin/python3 -m http.server 80'
+
+# Python virtual environment
+alias venv='python3 -m venv venv && source venv/bin/activate'
+
+# Easily place desired interface into managed mode
+function managed {
+    if [ -z "$1" ]; then
+        echo "Usage: managed <interface>"; return 1
+    fi
+    sudo ip link set "$1" down || return $?
+    sudo iw dev "$1" set type managed || return $?
+    sudo ip link set "$1" up || return $?
+    echo "[+] $1 is now in managed mode"
+}
+
+# Easily place desired interface into monitor mode
+function monitor {
+    if [ -z "$1" ]; then
+        echo "Usage: monitor <interface>"; return 1
+    fi
+    sudo ip link set "$1" down || return $?
+    sudo iw dev "$1" set type monitor || return $?
+    sudo ip link set "$1" up || return $?
+    echo "[+] $1 is now in monitor mode"
+}
+
+# Color-coded QoL enhancements
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias grep='grep --color=auto'
+alias ip='ip --color=auto'
+alias ls='ls --color=auto'
